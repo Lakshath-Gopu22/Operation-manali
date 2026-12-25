@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #06111F;
+  }
+  body {
+    @apply bg-night font-sans text-slate-100 antialiased selection:bg-ice/30 selection:text-snow;
+    color-scheme: dark;
+    overflow-x: hidden;
+  }
+  h1, h2, h3 {
+    @apply font-display text-snow tracking-tight;
+  }
+  button {
+    @apply transition duration-200 active:scale-[0.98] disabled:opacity-40 disabled:active:scale-100;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-ice;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-white/15 bg-card/65 p-4 backdrop-blur-xl shadow-glass;
+  }
+  .card-strong {
+    @apply rounded-3xl border border-white/20 bg-night/70 p-5 backdrop-blur-2xl shadow-glass;
+  }
+  .input {
+    @apply min-h-[44px] w-full rounded-xl border border-white/15 bg-night/70 px-3.5 text-base text-snow placeholder:text-slate-400/80 backdrop-blur transition focus:border-ice/60 focus:bg-night/90 focus:outline-none focus:ring-2 focus:ring-ice/25;
+  }
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-ice to-sky-300 px-4 font-bold text-night shadow-glow hover:from-frost hover:to-ice;
+  }
+  .btn-ghost {
+    @apply inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3 font-medium text-snow/90 backdrop-blur hover:border-ice/40 hover:bg-white/10;
+  }
+  .pill {
+    @apply min-h-[40px] shrink-0 rounded-full border border-white/15 bg-white/5 px-4 text-sm font-medium text-slate-200 backdrop-blur hover:border-ice/40 hover:bg-white/10;
+  }
+  .pill-on {
+    @apply border-ice/70 bg-ice/20 text-frost shadow-[0_0_16px_-4px_rgba(125,211,252,0.5)];
+  }
+  .frost-chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-xs font-medium text-frost backdrop-blur-md;
+  }
+}
+
+/* Manali fixed snowy backdrop */
+.manali-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    linear-gradient(180deg, rgba(6, 17, 31, 0.58) 0%, rgba(6, 17, 31, 0.72) 48%, rgba(5, 13, 24, 0.90) 100%),
+    url('/manali-bg.jpg');
+  background-size: cover;
+  background-position: center 22%;
+  background-repeat: no-repeat;
+}
+
+.manali-login-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    radial-gradient(ellipse at top, rgba(125, 211, 252, 0.14), transparent 55%),
+    linear-gradient(180deg, rgba(6, 17, 31, 0.45) 0%, rgba(6, 17, 31, 0.68) 60%, rgba(5, 13, 24, 0.92) 100%),
+    url('/manali-hero.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Subtle drifting snowflakes */
+.snowflake {
+  position: fixed;
+  top: -12px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(186, 230, 253, 0.4) 70%, transparent 100%);
+  pointer-events: none;
+  z-index: 1;
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10px, 0) scale(0.9);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--flake-opacity, 0.7);
+  }
+  85% {
+    opacity: var(--flake-opacity, 0.7);
+  }
+  100% {
+    transform: translate3d(var(--flake-drift, 32px), 108vh, 0) scale(1);
+    opacity: 0;
+  }
+}
+
+.fade { animation: fade .3s ease-out; }
+.sheet { animation: up .28s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes up { from { transform: translateY(100%); opacity: 0.7; } to { transform: translateY(0); opacity: 1; } }
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar { width: 8px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(186, 230, 253, 0.22); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(186, 230, 253, 0.4); }
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake { display: none !important; }
+  * { animation: none !important; transition: none !important; }
+}
