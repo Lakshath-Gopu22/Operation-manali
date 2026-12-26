@@ -119,7 +119,7 @@ export default function App() {
       </header>
 
       {/* Main Content */}
-      <main key={activeTab[0]} className="fade relative z-10 mx-auto max-w-5xl p-4 pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:p-6 md:pb-12">
+      <main key={activeTab[0]} className="fade relative mx-auto max-w-5xl p-4 pb-[calc(7.5rem+env(safe-area-inset-bottom))] md:p-6 md:pb-12">
         <div className="mb-4 flex items-center justify-between gap-2 md:hidden">
           <h1 className="text-2xl font-bold">{activeTab[0]}</h1>
           <SyncBadge syncStatus={syncStatus} />
@@ -189,7 +189,7 @@ export default function App() {
       {toast && (
         <div
           role="status"
-          className="fade fixed left-1/2 top-16 z-50 w-max max-w-[90vw] -translate-x-1/2 rounded-2xl border border-ice/40 bg-glacier/95 px-4 py-3 text-sm font-medium text-snow backdrop-blur-xl shadow-glass"
+          className="fade fixed left-1/2 top-16 z-[70] w-max max-w-[90vw] -translate-x-1/2 rounded-2xl border border-ice/40 bg-glacier/95 px-4 py-3 text-sm font-medium text-snow backdrop-blur-xl shadow-glass"
         >
           {toast}
         </div>

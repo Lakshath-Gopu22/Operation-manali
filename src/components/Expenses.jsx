@@ -85,7 +85,7 @@ export default function Expenses({ data, isAdmin, update }) {
 
       {isAdmin && (
         <button
-          className="btn fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom))] right-4 z-20 !rounded-full px-5 shadow-glow md:bottom-8 md:right-8"
+          className="btn fixed bottom-[calc(6rem+env(safe-area-inset-bottom))] right-4 z-40 !rounded-full px-5 shadow-glow md:bottom-8 md:right-8"
           onClick={() => setEdit(blank())}
         >
           <Plus size={18} />Add expense

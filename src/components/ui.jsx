@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 
 export const inr = (n) => `${n < 0 ? '−' : ''}₹${Math.abs(n).toLocaleString('en-IN')}`
@@ -55,23 +57,43 @@ export function Bar({ value, max, color = 'bg-gradient-to-r from-paid to-teal-30
 }
 
 // Bottom sheet on phones, centred frosted glass dialog on larger screens.
+// Rendered in a portal on document.body so it always sits cleanly above mobile nav & header.
 export function Sheet({ title, onClose, children }) {
-  return (
-    <div className="fade fixed inset-0 z-50 flex items-end justify-center bg-black/65 backdrop-blur-sm md:items-center" onClick={onClose}>
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKey = (e) => { if (e.key === 'Escape') onClose() }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [onClose])
+
+  return createPortal(
+    <div
+      className="fade fixed inset-0 z-[60] flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm md:items-center md:p-4"
+      onClick={onClose}
+    >
       <div
         role="dialog"
         aria-modal="true"
         aria-label={title}
         onClick={(e) => e.stopPropagation()}
-        className="sheet max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-t-3xl border border-white/20 bg-glacier/95 p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] backdrop-blur-2xl shadow-glass md:rounded-3xl"
+        className="sheet flex max-h-[90dvh] w-full max-w-md flex-col overflow-hidden rounded-t-3xl border border-white/20 bg-glacier/95 backdrop-blur-2xl shadow-glass md:rounded-3xl"
       >
-        <div className="mb-4 flex items-center justify-between">
+        <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-5 py-4">
           <h2 className="text-xl">{title}</h2>
-          <button className="btn-ghost" onClick={onClose} aria-label="Close"><X size={18} /></button>
+          <button type="button" className="btn-ghost !min-h-[40px] !min-w-[40px]" onClick={onClose} aria-label="Close">
+            <X size={18} />
+          </button>
         </div>
-        {children}
+        <div className="overflow-y-auto px-5 pt-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
+          {children}
+        </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }
 
