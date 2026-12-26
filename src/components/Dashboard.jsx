@@ -44,7 +44,7 @@ export default function Dashboard({ data, me }) {
             <span className="frost-chip"><Users size={12} className="text-paid" />{data.members.length} Travelers</span>
             {daysLeft > 0 && (
               <span className="ml-auto rounded-full border border-warn/40 bg-warn/20 px-3 py-1 text-xs font-bold text-warn backdrop-blur-md">
-                {daysLeft} days to go
+                Feb 15 · {daysLeft} days to go
               </span>
             )}
           </div>

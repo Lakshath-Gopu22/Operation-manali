@@ -20,7 +20,7 @@ export const MEMBERS = [
 ]
 export const GROUP_TARGET = PER_PERSON * MEMBERS.length // 84780
 
-export const TRIP_DATE = '2027-02-01' // Target month countdown on Dashboard
+export const TRIP_DATE = '2027-02-15' // Trip departure date countdown on Dashboard
 export const DEMO_LOGIN = false      // Set true only for testing (enables 1-tap login without password)
 export const SAMPLE_DATA = true      // Set false to start with zero payments and expenses, then reset once
 

@@ -136,7 +136,7 @@ export default function App() {
             </span>
             <div>
               <p className="font-display text-lg font-extrabold leading-tight text-snow">Operation Manali</p>
-              <p className="text-[11px] font-medium text-frost/75">2,050m · Feb 2027</p>
+              <p className="text-[11px] font-medium text-frost/75">2,050m · Feb 15, 2027</p>
             </div>
           </div>
         </div>

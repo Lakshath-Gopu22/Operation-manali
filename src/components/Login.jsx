@@ -48,7 +48,7 @@ export default function Login({ members, onLogin }) {
               <span className="bg-gradient-to-r from-snow via-frost to-ice bg-clip-text text-transparent">Manali</span>
             </h1>
           </div>
-          <p className="mt-2.5 text-sm font-medium text-frost/80">February 2027 · Solang · Kasol · Rohtang</p>
+          <p className="mt-2.5 text-sm font-medium text-frost/80">February 15, 2027 · Solang · Kasol · Rohtang</p>
         </div>
 
         {/* Frosted Login Pass */}
